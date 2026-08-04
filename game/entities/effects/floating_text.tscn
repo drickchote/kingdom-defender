@@ -1,0 +1,18 @@
+[gd_scene load_steps=2 format=3 uid="uid://cfe4tqx8n1wlk"]
+
+[ext_resource type="Script" path="res://game/entities/effects/floating_text.gd" id="1_script"]
+
+[node name="FloatingText" type="Node2D"]
+z_index = 10
+script = ExtResource("1_script")
+
+[node name="Label" type="Label" parent="."]
+offset_left = -32.0
+offset_top = -12.0
+offset_right = 32.0
+offset_bottom = 12.0
+theme_override_colors/font_outline_color = Color(0.1, 0.08, 0.04, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+vertical_alignment = 1

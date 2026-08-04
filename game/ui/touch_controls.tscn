@@ -1,0 +1,75 @@
+[gd_scene load_steps=9 format=3 uid="uid://bxq7m4jw2t6kd"]
+
+[ext_resource type="Script" path="res://game/ui/touch_controls.gd" id="1_controls"]
+[ext_resource type="PackedScene" path="res://game/ui/virtual_joystick.tscn" id="2_joystick"]
+[ext_resource type="Script" path="res://game/ui/gather_button_visual.gd" id="3_visual"]
+
+[sub_resource type="Gradient" id="Gradient_interact_normal"]
+offsets = PackedFloat32Array(0, 0.6, 0.7, 0.78, 0.86, 1)
+colors = PackedColorArray(0.97, 0.8, 0.42, 0.96, 0.93, 0.72, 0.34, 0.96, 0.62, 0.42, 0.18, 1, 0.33, 0.2, 0.08, 1, 0, 0, 0, 0.22, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_interact_normal"]
+gradient = SubResource("Gradient_interact_normal")
+width = 96
+height = 96
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Gradient" id="Gradient_interact_pressed"]
+offsets = PackedFloat32Array(0, 0.6, 0.7, 0.78, 0.86, 1)
+colors = PackedColorArray(0.68, 0.52, 0.24, 1, 0.6, 0.44, 0.19, 1, 0.42, 0.28, 0.11, 1, 0.22, 0.13, 0.05, 1, 0, 0, 0, 0.26, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_interact_pressed"]
+gradient = SubResource("Gradient_interact_pressed")
+width = 96
+height = 96
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_interact"]
+radius = 48.0
+
+[node name="TouchControls" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_controls")
+
+[node name="VirtualJoystick" parent="." instance=ExtResource("2_joystick")]
+layout_mode = 1
+
+[node name="InteractButton" type="TouchScreenButton" parent="."]
+position = Vector2(1160, 600)
+texture_normal = SubResource("GradientTexture2D_interact_normal")
+texture_pressed = SubResource("GradientTexture2D_interact_pressed")
+shape = SubResource("CircleShape2D_interact")
+action = "interact"
+
+[node name="Visual" type="Control" parent="InteractButton"]
+offset_right = 96.0
+offset_bottom = 96.0
+mouse_filter = 2
+script = ExtResource("3_visual")
+
+[node name="GatherLabel" type="Label" parent="InteractButton/Visual"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.98, 0.92, 1)
+theme_override_colors/font_outline_color = Color(0.24, 0.14, 0.04, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 16
+text = "Gather"
+horizontal_alignment = 1
+vertical_alignment = 2

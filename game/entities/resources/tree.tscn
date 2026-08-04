@@ -1,0 +1,38 @@
+[gd_scene load_steps=6 format=3 uid="uid://b7fw3qxm8ktn4"]
+
+[ext_resource type="Script" path="res://game/entities/resources/tree.gd" id="1_script"]
+[ext_resource type="Script" path="res://game/components/gatherable_component.gd" id="2_component"]
+[ext_resource type="Resource" path="res://game/data/tree_default.tres" id="3_data"]
+[ext_resource type="Script" path="res://game/entities/resources/tree_visual.gd" id="4_visual"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_trunk"]
+radius = 12.0
+
+[node name="GatherableTree" type="StaticBody2D" groups=["gatherable"]]
+script = ExtResource("1_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 6)
+shape = SubResource("CircleShape2D_trunk")
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("4_visual")
+
+[node name="Chips" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 8
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+direction = Vector2(0, -1)
+spread = 70.0
+gravity = Vector2(0, 260)
+initial_velocity_min = 70.0
+initial_velocity_max = 140.0
+scale_amount_min = 2.0
+scale_amount_max = 3.5
+color = Color(0.55, 0.38, 0.2, 1)
+
+[node name="GatherableComponent" type="Node" parent="."]
+script = ExtResource("2_component")
+data = ExtResource("3_data")

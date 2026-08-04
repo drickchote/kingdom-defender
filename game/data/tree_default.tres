@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ResourceNodeData" load_steps=2 format=3 uid="uid://cvq2mkx57n8rt"]
+
+[ext_resource type="Script" path="res://game/data/resource_node_data.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+resource_type = &"wood"
+total_amount = 10
+amount_per_gather = 1

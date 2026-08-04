@@ -1,0 +1,74 @@
+[gd_scene load_steps=5 format=3 uid="uid://bqm3xw7k2vt5n"]
+
+[ext_resource type="PackedScene" path="res://game/entities/resources/tree.tscn" id="1_tree"]
+[ext_resource type="Script" path="res://game/world/ground.gd" id="2_ground"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_horizontal"]
+size = Vector2(2048, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vertical"]
+size = Vector2(32, 1152)
+
+[node name="TestMap" type="Node2D"]
+y_sort_enabled = true
+
+[node name="Ground" type="TileMapLayer" parent="."]
+z_index = -1
+scale = Vector2(2, 2)
+script = ExtResource("2_ground")
+
+[node name="Boundaries" type="StaticBody2D" parent="."]
+
+[node name="TopVisual" type="ColorRect" parent="Boundaries"]
+offset_right = 2048.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0.149, 0.118, 0.094, 1)
+
+[node name="TopShape" type="CollisionShape2D" parent="Boundaries"]
+position = Vector2(1024, 16)
+shape = SubResource("RectangleShape2D_horizontal")
+
+[node name="BottomVisual" type="ColorRect" parent="Boundaries"]
+offset_top = 1120.0
+offset_right = 2048.0
+offset_bottom = 1152.0
+mouse_filter = 2
+color = Color(0.149, 0.118, 0.094, 1)
+
+[node name="BottomShape" type="CollisionShape2D" parent="Boundaries"]
+position = Vector2(1024, 1136)
+shape = SubResource("RectangleShape2D_horizontal")
+
+[node name="LeftVisual" type="ColorRect" parent="Boundaries"]
+offset_right = 32.0
+offset_bottom = 1152.0
+mouse_filter = 2
+color = Color(0.149, 0.118, 0.094, 1)
+
+[node name="LeftShape" type="CollisionShape2D" parent="Boundaries"]
+position = Vector2(16, 576)
+shape = SubResource("RectangleShape2D_vertical")
+
+[node name="RightVisual" type="ColorRect" parent="Boundaries"]
+offset_left = 2016.0
+offset_right = 2048.0
+offset_bottom = 1152.0
+mouse_filter = 2
+color = Color(0.149, 0.118, 0.094, 1)
+
+[node name="RightShape" type="CollisionShape2D" parent="Boundaries"]
+position = Vector2(2032, 576)
+shape = SubResource("RectangleShape2D_vertical")
+
+[node name="Trees" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Tree1" parent="Trees" instance=ExtResource("1_tree")]
+position = Vector2(760, 420)
+
+[node name="Tree2" parent="Trees" instance=ExtResource("1_tree")]
+position = Vector2(1320, 380)
+
+[node name="Tree3" parent="Trees" instance=ExtResource("1_tree")]
+position = Vector2(1180, 780)
